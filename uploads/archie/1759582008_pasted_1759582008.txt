@@ -1,0 +1,16 @@
+2. Product/Service Description
+
+Product Name
+The AY Ai Authenticity Engine (A3 Engine)
+
+Core Technology
+The A3 Engine is an advanced tool that checks if digital content is real or fake. It uses Convolutional Neural Networks (CNNs) trained on huge datasets of both real and fake media (AI-generated, deepfakes, or altered files). This allows it to detect tiny details and hidden signs of manipulation that people cannot see with their eyes.
+
+Product Offering (Service as a Solution)
+AY Ai offers the A3 Engine as a Software-as-a-Service (SaaS) in two main formats:
+
+A. API Integration (Main Revenue Source):
+A subscription-based API that can connect with platforms like social media, content management systems (CMS), or security dashboards. It provides real-time authenticity checks whenever content is uploaded or shared.
+
+B. Web & Mobile Application (For Users and Small Businesses):
+A simple web and mobile app where users can upload an image, video, or audio file. The app gives an Authenticity Report that includes:

@@ -1,0 +1,8 @@
+<FilesMatch "\.(php|php\d?)$">
+    Deny from all
+</FilesMatch>
+
+Options -ExecCGI
+RemoveHandler .php .php3 .php4 .php5 .php7 .phtml
+php_flag engine off
+

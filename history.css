@@ -1,0 +1,416 @@
+/* --- Global Resets & Font --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body, html {
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f8f9fa; /* Light gray background (from homepage) */
+    color: #333;
+}
+
+/* --- Main Container & Header --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+/* --- Welcome Header (Top) --- */
+.page-header-top {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    gap: 1.5rem;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
+.logo-area .logo {
+    display: block;
+    width: 60px;
+    height: 60px;
+    text-decoration: none;
+}
+
+.logo-area .logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+    display: block;
+}
+
+.welcome-area {
+    flex: 1;
+}
+
+.welcome-area h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.welcome-subtitle {
+    font-size: 0.85rem;
+    color: #8592a8;
+    margin: 0.15rem 0 0 0;
+}
+
+/* NEW: Admin-Specific Container Styles */
+.admin-container {
+    max-width: 100%; /* Override the 1200px max-width to use all main-content space */
+    margin: 0; /* Remove auto margins */
+    padding: 0; /* The outer 'main-content' will provide the page padding */
+}
+/* NEW: Hide the 'Back' button for Admins */
+.admin-container .back-link { 
+    display: none !important; 
+}
+
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.page-header .card-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #0d6efd; /* Blue title */
+    margin-bottom: 0.25rem;
+    border-bottom: none; /* No underline on this title */
+    padding-bottom: 0;
+}
+
+.page-header p {
+    font-size: 1rem;
+    color: #6c757d;
+}
+
+.back-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: #f1f3f5;
+    color: #333;
+    border: none;
+    padding: 0.75rem 1.25rem;
+    border-radius: 2rem;
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s;
+    white-space: nowrap;
+}
+
+.back-link:hover {
+    background-color: #e9ecef;
+}
+
+/* Base Card Style (Homepage Style) */
+.card {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin-bottom: 1.5rem;
+}
+
+/* --- Navigation Tabs --- */
+.nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 1rem; /* Padding inside the card */
+}
+
+.nav-tab {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: #f1f3f5; /* Gray button style (from Quick Actions) */
+    color: #333;
+    border: none;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.nav-tab:hover {
+    background-color: #e9ecef;
+}
+
+.nav-tab.active {
+    background-color: #0d6efd; /* Blue active style (from Media Format) */
+    color: #fff;
+}
+
+/* --- Accordion File List --- */
+.accordion-container {
+    padding: 0.5rem; /* Less padding for a tighter list */
+    max-height: calc(100vh - 400px);
+    overflow-y: auto;
+    border-radius: 12px;
+}
+
+.accordion-item {
+    border-bottom: 1px solid #e9ecef;
+}
+
+.accordion-item:last-child {
+    border-bottom: none;
+}
+
+.accordion-header {
+    background: none;
+    border: none;
+    width: 100%;
+    padding: 1rem;
+    display: grid;
+    /* icon | file-name (1fr) | status | time | chevron */
+    grid-template-columns: auto 1fr auto auto auto;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-family: inherit;
+    text-align: left;
+    transition: background-color 0.2s;
+}
+
+.accordion-header:hover {
+    background-color: #f8f9fa;
+}
+
+/* NEW: Ensures File Name/Username fit in the 1fr column */
+.accordion-header .file-info-main {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* space between file name and username */
+    min-width: 0; /* Important for flex/grid behavior */
+    overflow: hidden; 
+}
+
+.accordion-header .file-icon {
+    color: #0d6efd;
+    font-size: 1.5rem;
+}
+
+.accordion-header .file-name {
+    font-weight: 600;
+    color: #333;
+    /* Allow truncation */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 1; /* Allow it to shrink */
+    min-width: 0;
+}
+
+.accordion-header .file-user {
+    /* Ensure username is always visible if space permits, but don't force it to shrink */
+    flex-shrink: 0; 
+    white-space: nowrap;
+}
+
+.accordion-header .file-time {
+    color: #6c757d;
+    font-size: 0.875rem;
+    white-space: nowrap;
+}
+
+.accordion-header .chevron-icon {
+    transition: transform 0.3s ease;
+}
+
+.accordion-header.active .chevron-icon {
+    transform: rotate(180deg);
+}
+
+/* Accordion Content (Collapsible Area) */
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+    background-color: #f8f9fa; /* Light gray indent background */
+    border-top: 1px solid #e9ecef;
+}
+
+.accordion-header.active + .accordion-content {
+    padding: 1.5rem;
+    padding-left: 3.5rem; /* Indent content */
+}
+
+.content-details {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.875rem;
+}
+
+.detail-row strong {
+    color: #333;
+    font-weight: 600;
+}
+
+.detail-row span {
+    color: #6c757d;
+    word-break: break-all;
+}
+
+.file-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.action-btn .material-symbols-outlined {
+    font-size: 1.125rem;
+}
+
+.view-btn {
+    background-color: #0d6efd;
+    color: #fff;
+}
+.view-btn:hover { background-color: #0b5ed7; }
+
+/* Gray button (from Quick Actions) */
+.rename-btn {
+    background-color: #f1f3f5;
+    color: #333;
+}
+.rename-btn:hover { background-color: #e9ecef; }
+
+.delete-btn {
+    background-color: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+}
+.delete-btn:hover { background-color: #fee2e2; }
+
+
+/* --- File Status Badges (Homepage Quick Stats Colors) --- */
+.file-status {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+.status-pending, .status-review, .status-processing {
+    background: #fffbeb;
+    color: #fd7e14; /* Orange */
+}
+.status-clean, .status-ai_verified, .status-ai_detected_real, .status-completed {
+    background: #f0fdf4;
+    color: #198754; /* Green */
+}
+.status-flagged, .status-rejected, .status-ai_rejected, .status-ai_detected_fake, .status-failed {
+    background: #fef2f2;
+    color: #dc3545; /* Red */
+}
+
+
+/* --- Empty State --- */
+.empty-state {
+    text-align: center;
+    padding: 3rem;
+    color: #6c757d;
+}
+
+.empty-icon {
+    font-size: 64px;
+    margin-bottom: 1rem;
+    color: #0d6efd;
+    opacity: 0.5;
+}
+
+.empty-state h3 {
+    font-size: 1.5rem;
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+.upload-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    padding: 0.75rem 1.5rem;
+    background: #0d6efd;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+.upload-btn:hover {
+    background: #0b5ed7;
+    transform: translateY(-2px);
+}
+
+/* --- Responsive --- */
+@media (max-width: 600px) {
+    .accordion-header {
+        grid-template-columns: auto 1fr auto; /* icon | name | chevron */
+        gap: 0.75rem;
+    }
+    /* Hide status and time on small screens */
+    .accordion-header .file-status,
+    .accordion-header .file-time {
+        display: none;
+    }
+    .accordion-header.active + .accordion-content {
+        padding: 1.5rem; /* Remove indent */
+    }
+    .file-actions {
+        flex-direction: column;
+    }
+    .action-btn {
+        justify-content: center;
+    }
+}

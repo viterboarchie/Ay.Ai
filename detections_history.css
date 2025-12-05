@@ -1,0 +1,514 @@
+/* --- Global Resets & Font --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body, html {
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f8f9fa; /* Light gray background */
+    color: #333;
+}
+
+/* --- Main Container & Header --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+/* --- Welcome Header (Top) --- */
+.page-header-top {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    gap: 1.5rem;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
+.logo-area .logo {
+    display: block;
+    width: 60px;
+    height: 60px;
+    text-decoration: none;
+}
+
+.logo-area .logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+    display: block;
+}
+
+.welcome-area {
+    flex: 1;
+}
+
+.welcome-area h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.welcome-subtitle {
+    font-size: 0.85rem;
+    color: #8592a8;
+    margin: 0.15rem 0 0 0;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+.profile-link {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff446c, #f322c4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.profile-pic-header {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-link .material-symbols-outlined {
+    font-size: 24px;
+    color: white;
+}
+
+.logout-btn-link {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #ff446c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.logout-btn-link:hover {
+    background: #ff2d5a;
+    transform: translateY(-2px);
+}
+
+.logout-btn-link .material-symbols-outlined {
+    font-size: 20px;
+}
+
+/* NEW: Admin-Specific Container Styles */
+.admin-container {
+    max-width: 100%; /* Override the 1200px max-width to use all main-content space */
+    margin: 0; /* Remove auto margins */
+    padding: 0; /* The outer 'main-content' will provide the page padding */
+}
+/* NEW: Hide the 'Back' button for Admins */
+.admin-container .back-link { 
+    display: none !important; 
+}
+
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.page-header .card-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #0d6efd; /* Blue title */
+    margin-bottom: 0.25rem;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.page-header p {
+    font-size: 1rem;
+    color: #6c757d;
+}
+
+.back-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: #f1f3f5;
+    color: #333;
+    border: 1px solid #dee2e6;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s;
+    white-space: nowrap;
+}
+
+.back-link:hover {
+    background-color: #e9ecef;
+}
+
+/* Base Card Style (Homepage Style) */
+.card {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin-bottom: 1.5rem;
+}
+
+/* --- Navigation Tabs --- */
+.nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 0;
+    border: none;
+    background: none;
+    box-shadow: none;
+    margin-bottom: 1.5rem;
+}
+
+.nav-tab {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: #fff; /* White inactive */
+    color: #495057;
+    border: 1px solid #dee2e6;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.nav-tab:hover {
+    background-color: #f8f9fa;
+    border-color: #adb5bd;
+}
+
+.nav-tab.active {
+    background-color: #0d6efd; /* Blue active style */
+    color: #fff;
+    border-color: #0d6efd;
+}
+
+/* --- Accordion File List --- */
+.accordion-container {
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    border: none;
+    margin-top: 1.5rem;
+    max-height: calc(100vh - 400px);
+    overflow-y: auto;
+    border-radius: 12px;
+}
+
+.accordion-item {
+    /* This .card class comes from the PHP file */
+    /* background-color: #fff; */
+    /* border-radius: 12px; */
+    /* box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); */
+    /* margin-bottom: 1rem; */
+    border: 1px solid #dee2e6; /* Add default border */
+    overflow: hidden; /* Important for border-radius */
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.accordion-item.active {
+    box-shadow: 0 8px 25px rgba(13, 110, 253, 0.15); /* Blue shadow when active */
+    border-color: #0d6efd; /* Blue border when active */
+}
+
+.accordion-header {
+    background: #fff; /* <<< WHITE HEADER */
+    border: none;
+    width: 100%;
+    padding: 1rem 1.5rem;
+    display: grid;
+    /* icon | file-name/user (1fr) | status | score | chevron */
+    grid-template-columns: auto 1fr auto auto auto;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    font-size: 1rem;
+    font-family: inherit;
+    text-align: left;
+    color: #333; /* <<< DARK TEXT */
+    transition: background-color 0.2s ease;
+}
+
+.accordion-header:hover {
+    background-color: #f8f9fa; /* Light gray hover */
+}
+
+.accordion-header .file-icon {
+    font-size: 1.5rem;
+    color: #0d6efd; /* Blue icon */
+}
+
+/* NEW: Ensures File Name/Username fit in the 1fr column */
+.accordion-header .file-info-main {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* space between file name and username */
+    min-width: 0; /* Important for flex/grid behavior */
+    overflow: hidden; 
+}
+
+.accordion-header .file-name {
+    font-weight: 600;
+    /* Allow truncation */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 1; /* Allow it to shrink */
+    min-width: 0;
+}
+
+/* NEW: Styles for Admin Username */
+.accordion-header .file-user {
+    font-size: 0.8em; 
+    color: #666;
+    flex-shrink: 0; /* Ensure username is always visible if space permits */
+    white-space: nowrap;
+}
+
+
+.accordion-header .chevron-icon {
+    transition: transform 0.3s ease;
+    color: #6c757d;
+}
+
+.accordion-item.active .accordion-header .chevron-icon {
+    transform: rotate(180deg);
+}
+
+/* Accordion Header Status Pills */
+.accordion-header .file-status,
+.accordion-header .file-score {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.25rem 0.6rem;
+    border-radius: 12px;
+    white-space: nowrap;
+}
+
+/* Accordion Content (Collapsible Area) */
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+    background: #fff;
+}
+
+.content-wrapper {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    padding: 2rem;
+    border-top: 1px solid #e9ecef; /* Separator line */
+}
+
+.content-details h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    word-break: break-all;
+}
+.content-details .detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.875rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #e9ecef;
+}
+.content-details .detail-row:last-child {
+    border-bottom: none;
+}
+.detail-row span {
+    color: #6c757d;
+    font-weight: 500;
+}
+.detail-row strong {
+    color: #212529;
+    font-weight: 600;
+}
+
+/* --- Confidence Score Circle --- */
+.content-score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.confidence-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #6c757d;
+}
+
+/* This is the pie chart */
+@property --p{
+  syntax: '<integer>';
+  initial-value: 0;
+  inherits: false;
+}
+
+.score-circle {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 1.75rem;
+    font-weight: 700;
+    animation: pie-load 1s 0.5s ease-out forwards;
+    
+    --p: 90; /* Percentage */
+    --b: 12px; /* Border thickness */
+    --c: #198754; /* Green (low/human) */
+    --bg: #e9ecef; /* Background */
+    
+    background: 
+        radial-gradient(closest-side, white 80%, transparent 0 99.9%, white 0),
+        conic-gradient(var(--c) calc(var(--p) * 1%), var(--bg) 0);
+}
+
+.score-circle-text {
+    /* Color matches the pie chart */
+    color: var(--c);
+}
+
+/* Color definitions for circle */
+.score-circle.low { --c: #198754; } /* Green */
+.score-circle.medium { --c: #fd7e14; } /* Orange */
+.score-circle.high { --c: #dc3545; } /* Red */
+
+@keyframes pie-load {
+  from { --p: 0; }
+}
+
+
+/* --- Colored Statuses (Pills & Text) --- */
+.file-status.low, .file-score.low {
+    background: #f0fdf4;
+    color: #059669;
+}
+.file-status.medium, .file-score.medium {
+    background: #fffbeb;
+    color: #d97706; /* Darker orange text */
+}
+.file-status.high, .file-score.high {
+    background: #fef2f2;
+    color: #dc2626;
+}
+        
+.detail-row strong.low { color: #059669; }
+.detail-row strong.medium { color: #d97706; }
+.detail-row strong.high { color: #dc2626; }
+
+
+/* --- Empty State --- */
+.empty-state {
+    text-align: center;
+    padding: 3rem;
+    color: #6c757d;
+}
+
+.empty-icon {
+    font-size: 64px;
+    margin-bottom: 1rem;
+    color: #0d6efd;
+    opacity: 0.5;
+}
+
+.empty-state h3 {
+    font-size: 1.5rem;
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+.upload-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    padding: 0.75rem 1.5rem;
+    background: #0d6efd;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+.upload-btn:hover {
+    background: #0b5ed7;
+    transform: translateY(-2px);
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .content-wrapper {
+        grid-template-columns: 1fr;
+    }
+    .content-score {
+        padding-top: 1.5rem;
+        border-top: 1px solid #e9ecef;
+    }
+}
+@media (max-width: 600px) {
+    .accordion-header {
+        grid-template-columns: auto 1fr auto; /* icon | name | chevron */
+        gap: 0.75rem;
+    }
+    /* Hide status and score on small screens */
+    .accordion-header .file-status,
+    .accordion-header .file-score {
+        display: none;
+    }
+}

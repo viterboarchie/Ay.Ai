@@ -1,0 +1,225 @@
+/* --- Global Resets & Font --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body, html {
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f8f9fa; /* Light gray background */
+    color: #333;
+}
+
+/* --- Main Container & Header --- */
+.container {
+    max-width: 900px; /* Notifications can be in a narrower container */
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+/* --- Welcome Header (Top) --- */
+.page-header-top {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    gap: 1.5rem;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
+.logo-area .logo {
+    display: block;
+    width: 60px;
+    height: 60px;
+    text-decoration: none;
+}
+
+.logo-area .logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+    display: block;
+}
+
+.welcome-area {
+    flex: 1;
+}
+
+.welcome-area h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.welcome-subtitle {
+    font-size: 0.85rem;
+    color: #8592a8;
+    margin: 0.15rem 0 0 0;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.page-header .card-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #0d6efd; /* Blue title */
+    margin-bottom: 0.25rem;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.page-header p {
+    font-size: 1rem;
+    color: #6c757d;
+}
+
+.back-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: #f1f3f5;
+    color: #333;
+    border: none;
+    padding: 0.75rem 1.25rem;
+    border-radius: 2rem;
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s;
+    white-space: nowrap;
+}
+
+.back-link:hover {
+    background-color: #e9ecef;
+}
+
+/* Base Card Style (Homepage Style) */
+.card {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 1rem; /* Less padding for a list */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin-bottom: 1.5rem;
+}
+
+.notification-card {
+    padding: 0; /* Let the items inside control padding */
+}
+
+/* --- Notification List --- */
+.notification-list {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 400px);
+    overflow-y: auto;
+    border-radius: 12px;
+}
+
+.notification-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.5rem;
+    border-bottom: 1px solid #e9ecef;
+    transition: background-color 0.2s ease;
+}
+
+.notification-list .notification-item:last-child {
+    border-bottom: none;
+}
+
+.notification-item:hover {
+    background-color: #f8f9fa;
+}
+
+.notification-icon .material-symbols-outlined {
+    font-size: 1.75rem;
+    margin-top: -2px; /* Small alignment tweak */
+}
+
+.notification-body {
+    flex: 1;
+}
+
+.notification-message {
+    color: #333;
+    line-height: 1.5;
+    font-size: 0.875rem;
+    margin-bottom: 0.25rem;
+}
+
+.notification-date {
+    color: #6c757d;
+    font-size: 0.75rem;
+}
+
+/* --- Read vs Unread States --- */
+
+/* Read State (Default) */
+.notification-item.read .notification-icon .material-symbols-outlined {
+    color: #6c757d; /* Gray icon */
+}
+
+.notification-item.read .notification-message {
+    font-weight: 400;
+    color: #6c757d; /* Gray text */
+}
+
+/* Unread State */
+.notification-item.unread {
+    background-color: #f8f9ff; /* Very light blue */
+    border-left: 4px solid #0d6efd;
+    padding-left: calc(1.5rem - 4px); /* Adjust padding for border */
+}
+
+.notification-item.unread .notification-icon .material-symbols-outlined {
+    color: #0d6efd; /* Blue icon */
+}
+
+.notification-item.unread .notification-message {
+    font-weight: 600;
+    color: #212529; /* Darker text */
+}
+
+/* --- Empty State --- */
+.empty-state {
+    text-align: center;
+    padding: 3rem;
+    color: #6c757d;
+}
+
+.empty-icon {
+    font-size: 64px;
+    margin-bottom: 1rem;
+    color: #0d6efd;
+    opacity: 0.5;
+}
+
+.empty-state h3 {
+    font-size: 1.5rem;
+    color: #333;
+    margin-bottom: 0.5rem;
+}
